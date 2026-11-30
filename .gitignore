@@ -1,0 +1,51 @@
+
+# ==================================
+# OBRAFÁCIL AV2 — GITIGNORE
+# ==================================
+
+# Variáveis de ambiente e senhas
+.env
+.env.*
+!.env.example
+
+# Python — ambientes virtuais
+.venv/
+venv/
+env/
+
+# Python — arquivos temporários
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node.js / React
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+
+# Arquivos locais de banco de dados
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups e exportações locais
+*.bak
+*.backup
+*.dump
+
+# Editor e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Arquivos temporários
+*.tmp
+*.temp
