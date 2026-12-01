@@ -1,17 +1,18 @@
 
 import os
 from pathlib import Path
+from typing import Generator
 
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
-from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 
-# Localiza o arquivo .env dentro de backend/
+# Localiza e carrega o arquivo .env
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
-# Lê o endereço do PostgreSQL
+# Configuração da conexão
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if not DATABASE_URL:
@@ -19,13 +20,13 @@ if not DATABASE_URL:
         "DATABASE_URL não encontrada no arquivo .env"
     )
 
-# Configura a conexão com PostgreSQL
+# Cria o mecanismo de conexão com PostgreSQL
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True
 )
 
-# Cria sessões para acessar o banco
+# Configura as sessões do banco
 SessionLocal = sessionmaker(
     bind=engine,
     autoflush=False,
@@ -33,6 +34,12 @@ SessionLocal = sessionmaker(
 )
 
 
-# Classe base dos futuros modelos do banco
+# Classe base dos modelos
 class Base(DeclarativeBase):
     pass
+
+
+# Disponibiliza uma sessão para as rotas FastAPI
+def get_db() -> Generator[Session, None, None]:
+    with SessionLocal() as db:
+        yield db

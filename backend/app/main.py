@@ -1,6 +1,10 @@
+
 from fastapi import FastAPI
 
-# Cria a aplicação ObraFácil
+from app.routers.auth import router as auth_router
+
+
+# Cria a aplicação principal
 app = FastAPI(
     title="ObraFácil API",
     description="API de monitoramento de obras públicas municipais",
@@ -8,8 +12,12 @@ app = FastAPI(
 )
 
 
-# Rota para verificar se a API está funcionando
-@app.get("/api/health")
+# Registra as rotas de autenticação
+app.include_router(auth_router)
+
+
+# Verifica se a API está funcionando
+@app.get("/api/health", tags=["Sistema"])
 def verificar_saude():
     return {
         "status": "ok",
