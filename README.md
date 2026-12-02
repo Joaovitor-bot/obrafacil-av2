@@ -27,14 +27,14 @@
 | **Curso** | Análise e Desenvolvimento de Sistemas |
 | **Período / Semestre** | 2026.2 |
 | **Avaliação** | AV2 |
-| **Disciplina** | |
-| **Professor(a)** | |
+| **Disciplina** | Ciência de dados|
+| **Professor(a)** | Breno Holanda|
 
 ## 👥 Equipe
 
 | Nome | Matrícula |
 |---|---|
-| | |
+| João Rodrigues | 01747616|
 | | |
 | | |
 | | |
