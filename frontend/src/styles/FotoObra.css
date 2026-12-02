@@ -1,0 +1,199 @@
+
+/* FOTOGRAFIAS - OBRAFACIL */
+
+.foto-card {
+  margin: 24px 0;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #dde5ee;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px #143a640a;
+}
+
+.foto-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #dde5ee;
+  color: #1a76d8;
+}
+
+.foto-heading h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2a37;
+}
+
+.foto-descricao {
+  margin: 16px 0 20px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.foto-admin-preview {
+  width: 100%;
+  max-width: 680px;
+}
+
+/* VISUALIZACAO DA FOTOGRAFIA */
+
+.foto-quadro {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #edf2f7;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.foto-imagem {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.foto-imagem.visivel {
+  opacity: 1;
+}
+
+.foto-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* BOTOES */
+
+.foto-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.foto-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 44px;
+  padding: 11px 18px;
+
+  border: 1px solid #dde5ee;
+  border-radius: 9px;
+
+  background: #ffffff;
+  color: #1f2a37;
+
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background .25s ease,
+    color .25s ease,
+    border-color .25s ease;
+}
+
+.foto-btn-enviar:hover,
+.foto-btn-enviar:focus-visible {
+  background: #1a76d8;
+  border-color: #1a76d8;
+  color: #ffffff;
+}
+
+.foto-btn-remover {
+  color: #b91c1c;
+}
+
+.foto-btn-remover:hover {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.foto-btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.foto-ajuda {
+  display: block;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* MENSAGENS */
+
+.foto-alerta {
+  padding: 12px 14px;
+  margin: 15px 0 0;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.foto-alerta.sucesso {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.foto-alerta.erro {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.foto-spinner {
+  animation: foto-girar .9s linear infinite;
+}
+
+@keyframes foto-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .foto-card {
+    padding: 18px;
+  }
+
+  .foto-actions {
+    flex-direction: column;
+  }
+
+  .foto-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto-imagem,
+  .foto-btn {
+    transition: none;
+  }
+
+  .foto-spinner {
+    animation: none;
+  }
+}

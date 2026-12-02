@@ -1,0 +1,230 @@
+
+/* ==========================================
+   RELATORIOS - OBRAFACIL AV2
+========================================== */
+
+.admin-content:has(.relatorios-page) {
+  width: 100%;
+  max-width: none;
+}
+
+.relatorios-page {
+  width: 100%;
+}
+
+.relatorios-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* CARTOES */
+
+.relatorio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  background: #ffffff;
+  border: 1px solid #dde5ee;
+  border-radius: 12px;
+
+  padding: 24px 20px;
+  min-height: 210px;
+
+  box-shadow: 0 2px 8px #143a640a;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.relatorio-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px #143a6412;
+}
+
+/* ICONES */
+
+.relatorio-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.relatorio-icon.azul {
+  color: #1a76d8;
+}
+
+.relatorio-icon.verde {
+  color: #16834a;
+}
+
+.relatorio-icon.amarelo {
+  color: #d97706;
+}
+
+/* TEXTOS */
+
+.relatorio-card h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2a37;
+}
+
+.relatorio-card p {
+  margin: 0 0 20px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* BOTOES */
+
+.relatorio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: auto;
+  padding: 10px 16px;
+
+  background: white;
+  color: #1f2a37;
+
+  border: 1px solid #dde5ee;
+  border-radius: 8px;
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.relatorio-btn:hover {
+  color: #1a76d8;
+  border-color: #1a76d8;
+}
+
+.relatorio-btn.gerando {
+  background: #1a76d8;
+  border-color: #1a76d8;
+  color: white;
+  box-shadow: 0 6px 15px #1a76d833;
+  cursor: wait;
+}
+
+.relatorio-btn:disabled:not(.gerando) {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.relatorio-spinner {
+  animation: relatorio-girar .8s linear infinite;
+}
+
+@keyframes relatorio-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* NOTIFICACOES */
+
+.relatorio-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 110;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  max-width: min(360px, calc(100vw - 48px));
+  padding: 15px 18px;
+
+  border-radius: 10px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+
+  box-shadow: 0 10px 24px #00000022;
+
+  animation: relatorio-entrada .3s ease both;
+}
+
+.relatorio-toast.sucesso {
+  background: #137a3a;
+}
+
+.relatorio-toast.erro {
+  background: #b42318;
+}
+
+.relatorio-toast button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+@keyframes relatorio-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1250px) {
+  .relatorios-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .relatorios-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .relatorio-card {
+    min-height: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .relatorio-card,
+  .relatorio-btn {
+    transition: none;
+  }
+
+  .relatorio-card:hover {
+    transform: none;
+  }
+
+  .relatorio-toast,
+  .relatorio-spinner {
+    animation: none;
+  }
+}

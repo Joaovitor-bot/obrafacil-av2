@@ -689,3 +689,245 @@ def consultar_cronograma(
         )
 
     return cronograma
+
+
+from datetime import date
+from decimal import Decimal
+from uuid import uuid4
+
+from pydantic import BaseModel, Field, ConfigDict
+from sqlalchemy.exc import IntegrityError
+
+from app.models.categoria import Categoria
+from app.models.municipio import Municipio
+from app.models.secretaria import Secretaria
+from app.models.responsavel import Responsavel
+from app.models.empresa import Empresa
+from app.models.orcamento import Orcamento
+from app.models.cronograma import Cronograma
+
+
+class CadastroCompletoObra(BaseModel):
+
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    nome: str = Field(min_length=1, max_length=150)
+    descricao: str | None = Field(None, max_length=1000)
+
+    categoria_id: int = Field(gt=0)
+    municipio_id: int = Field(gt=0)
+
+    bairro: str | None = Field(None, max_length=100)
+    endereco: str | None = Field(None, max_length=200)
+
+    secretaria_id: int | None = Field(None, gt=0)
+    responsavel_id: int | None = Field(None, gt=0)
+    empresa_id: int | None = Field(None, gt=0)
+
+    data_inicio: date
+    previsao_conclusao: date
+
+    valor_previsto: Decimal = Field(
+        gt=0,
+        max_digits=12,
+        decimal_places=2
+    )
+
+
+@router.get("/cadastro/opcoes")
+def listar_opcoes_cadastro(
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(exigir_gestor)
+):
+
+    def listar(modelo):
+        registros = db.scalars(
+            select(modelo).order_by(modelo.nome)
+        ).all()
+
+        return [
+            {"id": item.id, "nome": item.nome}
+            for item in registros
+        ]
+
+    return {
+        "categorias": listar(Categoria),
+
+        "municipios": [
+            {
+                "id": item.id,
+                "nome": item.nome,
+                "uf": item.uf
+            }
+            for item in db.scalars(
+                select(Municipio).order_by(Municipio.nome)
+            ).all()
+        ],
+
+        "secretarias": listar(Secretaria),
+        "responsaveis": listar(Responsavel),
+        "empresas": listar(Empresa)
+    }
+
+
+@router.post("/cadastro/completo", status_code=201)
+def cadastrar_obra_completa(
+    dados: CadastroCompletoObra,
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(exigir_gestor)
+):
+
+    if dados.previsao_conclusao < dados.data_inicio:
+        raise HTTPException(
+            status_code=422,
+            detail="A previsao de conclusao deve ser igual ou posterior ao inicio."
+        )
+
+    referencias = [
+        (Categoria, dados.categoria_id, "Categoria"),
+        (Municipio, dados.municipio_id, "Municipio"),
+        (Secretaria, dados.secretaria_id, "Secretaria"),
+        (Responsavel, dados.responsavel_id, "Responsavel"),
+        (Empresa, dados.empresa_id, "Empresa")
+    ]
+
+    for modelo, identificador, nome in referencias:
+        if identificador is not None:
+            if db.get(modelo, identificador) is None:
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"{nome} nao encontrado."
+                )
+
+    try:
+
+        obra = Obra(
+            codigo=f"OBR-{uuid4().hex[:16].upper()}",
+            nome=dados.nome,
+            descricao=dados.descricao,
+            categoria_id=dados.categoria_id,
+            municipio_id=dados.municipio_id,
+            bairro=dados.bairro,
+            endereco=dados.endereco,
+            secretaria_id=dados.secretaria_id,
+            responsavel_id=dados.responsavel_id,
+            empresa_id=dados.empresa_id,
+            status="planejada",
+            progresso_fisico=Decimal("0.00"),
+            destaque=False
+        )
+
+        db.add(obra)
+        db.flush()
+
+        obra_id = obra.id
+        codigo = obra.codigo
+
+        orcamento = Orcamento(
+            obra_id=obra_id,
+            valor_previsto=dados.valor_previsto,
+            valor_executado=Decimal("0.00")
+        )
+
+        cronograma = Cronograma(
+            obra_id=obra_id,
+            data_inicio=dados.data_inicio,
+            previsao_conclusao=dados.previsao_conclusao
+        )
+
+        db.add_all([orcamento, cronograma])
+
+        db.commit()
+
+        return {
+            "id": obra_id,
+            "codigo": codigo,
+            "mensagem": "Obra cadastrada com sucesso!"
+        }
+
+    except IntegrityError:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=409,
+            detail="Nao foi possivel cadastrar a obra devido a um conflito de dados."
+        )
+
+    except Exception:
+        db.rollback()
+        raise
+
+
+from typing import Literal
+from fastapi import Query
+
+from app.models.responsavel import Responsavel
+from app.services.publico import listar_obras_publicas
+
+from app.schemas.consulta_gestao import (
+    ObraGestaoResposta,
+    ListaObrasGestao,
+)
+
+
+@router.get(
+    "/consulta/listagem",
+    response_model=ListaObrasGestao
+)
+def consultar_listagem_gestao(
+    busca: str | None = Query(None, max_length=200),
+    categoria_id: int | None = Query(None, gt=0),
+    municipio_id: int | None = Query(None, gt=0),
+    situacao: Literal[
+        "planejada",
+        "andamento",
+        "atrasada",
+        "concluida"
+    ] | None = Query(None, alias="status"),
+    offset: int = Query(0, ge=0),
+    limite: int = Query(20, ge=1, le=100),
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(exigir_gestor)
+):
+    resultado = listar_obras_publicas(
+        db=db,
+        busca=busca,
+        categoria_id=categoria_id,
+        municipio_id=municipio_id,
+        status=situacao,
+        offset=offset,
+        limite=limite
+    )
+
+    ids = [obra.id for obra in resultado.obras]
+
+    responsaveis = {}
+
+    if ids:
+        consulta = (
+            select(Obra.id, Responsavel.nome)
+            .select_from(Obra)
+            .outerjoin(
+                Responsavel,
+                Responsavel.id == Obra.responsavel_id
+            )
+            .where(Obra.id.in_(ids))
+        )
+
+        responsaveis = {
+            obra_id: nome
+            for obra_id, nome in db.execute(consulta).all()
+        }
+
+    return ListaObrasGestao(
+        total=resultado.total,
+        offset=offset,
+        limite=limite,
+        obras=[
+            ObraGestaoResposta(
+                **obra.model_dump(),
+                responsavel=responsaveis.get(obra.id)
+            )
+            for obra in resultado.obras
+        ]
+    )

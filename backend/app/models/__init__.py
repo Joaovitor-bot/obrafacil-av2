@@ -12,3 +12,4 @@ from app.models.empresa import Empresa
 from app.models.cronograma import Cronograma
 from app.models.historico_progresso import HistoricoProgresso
 from app.models.relatorio import Relatorio
+from app.models.foto_obra import FotoObra

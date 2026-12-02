@@ -1,0 +1,281 @@
+
+/* CONFIGURACOES - OBRAFACIL AV2 */
+
+.admin-content:has(.config-page) {
+  width: 100%;
+  max-width: none;
+}
+
+.config-page {
+  width: 100%;
+}
+
+/* ABAS */
+
+.config-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.config-tab,
+.config-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  border: 1px solid #dde5ee;
+  border-radius: 9px;
+  background: white;
+  color: #475569;
+
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 18px;
+
+  cursor: pointer;
+
+  transition:
+    background .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.config-tab:hover,
+.config-edit:hover {
+  color: #1a76d8;
+  border-color: #1a76d8;
+}
+
+.config-tab.ativo,
+.config-edit.ativo {
+  background: #1a76d8;
+  border-color: #1a76d8;
+  color: white;
+  box-shadow: 0 5px 12px #1a76d825;
+}
+
+/* CARTOES */
+
+.config-card {
+  background: white;
+  border: 1px solid #dde5ee;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px #143a640a;
+}
+
+.config-card h2 {
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dde5ee;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2a37;
+}
+
+.config-card fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+/* FORMULARIO */
+
+.config-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+.config-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.config-field > span {
+  color: #1f2a37;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.config-required {
+  color: #dc3535;
+}
+
+.config-field input,
+.config-field select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 13px;
+
+  border: 1px solid #dde5ee;
+  border-radius: 8px;
+
+  background: white;
+  color: #1f2a37;
+
+  font: inherit;
+  font-size: 13px;
+}
+
+.config-field input::placeholder {
+  color: #8495a6;
+}
+
+.config-field input:focus,
+.config-field select:focus {
+  outline: none;
+  border-color: #1a76d8;
+  box-shadow: 0 0 0 3px #1a76d820;
+}
+
+.config-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* TABELA */
+
+.config-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+}
+
+.config-heading h2 {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.config-heading > span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.config-table-container {
+  overflow-x: auto;
+}
+
+.config-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.config-table th {
+  padding: 14px 12px;
+  color: #64748b;
+  font-weight: 600;
+  border-bottom: 1px solid #dde5ee;
+  background: #f5f7fb;
+}
+
+.config-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #edf0f4;
+  color: #1f2a37;
+}
+
+.config-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.config-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.config-edit {
+  padding: 8px 13px;
+  font-size: 12px;
+}
+
+.config-table .config-empty {
+  padding: 35px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* MENSAGENS */
+
+.config-alert {
+  margin: 18px 0 0;
+  padding: 13px 16px;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.config-alert.sucesso {
+  background: #f0fdf4;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.config-alert.erro {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.config-page button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 640px) {
+  .config-card {
+    padding: 18px;
+  }
+
+  .config-tabs {
+    gap: 8px;
+  }
+
+  .config-tab {
+    flex: 1 1 140px;
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .config-form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .config-table {
+    min-width: 440px;
+  }
+
+  .config-actions {
+    flex-wrap: wrap;
+  }
+
+  .config-actions button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .config-tab,
+  .config-edit {
+    transition: none;
+  }
+}

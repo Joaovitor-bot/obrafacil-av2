@@ -1,10 +1,12 @@
 
 from datetime import datetime
+from typing import Literal
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, Response, HTTPException
+from fastapi import APIRouter, Depends
+from fastapi.responses import Response
+
 from sqlalchemy.orm import Session
-from sqlalchemy.exc import SQLAlchemyError
 
 from app.database import get_db
 from app.core.dependencies import exigir_gestor
@@ -12,64 +14,55 @@ from app.core.dependencies import exigir_gestor
 from app.models.usuario import Usuario
 from app.models.relatorio import Relatorio
 
-from app.services.relatorios import gerar_relatorio_obras
+from app.services.relatorios_tipos import gerar_relatorio_tipo
 
 
 router = APIRouter(
     prefix="/api/relatorios",
-    tags=["Relatorios"]
+    tags=["Relatórios"]
 )
 
 
-@router.get(
-    "/obras/excel",
-    response_class=Response
-)
-def baixar_relatorio_obras(
+@router.get("/tipos/{tipo}/excel")
+def exportar_relatorio(
+    tipo: Literal[
+        "status",
+        "financeiro",
+        "prazos",
+        "categoria"
+    ],
     db: Session = Depends(get_db),
     usuario: Usuario = Depends(exigir_gestor)
 ):
-    """Gera, registra e disponibiliza o relatorio Excel."""
 
-    with gerar_relatorio_obras(db) as arquivo:
-        conteudo = arquivo.getvalue()
+    arquivo = gerar_relatorio_tipo(db, tipo)
 
-    data_hora = datetime.now().strftime("%Y%m%d_%H%M%S")
-    identificador = uuid4().hex[:8]
+    data = datetime.now().strftime("%Y%m%d_%H%M%S")
 
-    nome_arquivo = (
-        f"ObraFacil_Relatorio_{data_hora}_{identificador}.xlsx"
+    nome = (
+        f"relatorio-{tipo}-{data}-"
+        f"{uuid4().hex[:8]}.xlsx"
     )
 
-    # Registra a geracao do relatorio
-    relatorio = Relatorio(
+    registro = Relatorio(
         usuario_id=usuario.id,
-        tipo="obras",
+        tipo=tipo,
         formato="xlsx",
-        nome_arquivo=nome_arquivo
+        nome_arquivo=nome
     )
 
-    try:
-        db.add(relatorio)
-        db.commit()
-
-    except SQLAlchemyError:
-        db.rollback()
-
-        raise HTTPException(
-            status_code=500,
-            detail="Nao foi possivel registrar o relatorio"
-        )
+    db.add(registro)
+    db.commit()
 
     return Response(
-        content=conteudo,
+        content=arquivo.getvalue(),
         media_type=(
             "application/vnd.openxmlformats-"
             "officedocument.spreadsheetml.sheet"
         ),
         headers={
             "Content-Disposition": (
-                f'attachment; filename="{nome_arquivo}"'
+                f'attachment; filename="{nome}"'
             ),
             "Cache-Control": "no-store"
         }

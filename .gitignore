@@ -49,3 +49,16 @@ Thumbs.db
 # Arquivos temporários
 *.tmp
 *.temp
+
+# Docker e credenciais
+.env
+.env.*
+!.env.example
+
+# Scripts locais de teste
+/backend/criar_admin_teste.py
+/backend/criar_gestor_teste.py
+
+# Backups de banco de dados
+*.dump
+*.backup

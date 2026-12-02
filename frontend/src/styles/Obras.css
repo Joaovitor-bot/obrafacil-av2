@@ -1,0 +1,251 @@
+
+/* ==========================================
+   OBRAS PUBLICAS - REFERENCIA AV1
+========================================== */
+
+.obras-filtros {
+  background: #ffffff;
+  border: 1px solid #dce3eb;
+  border-radius: 13px;
+  padding: 18px 20px 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 10px #14375e05;
+}
+
+.obras-filtros-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.obras-busca {
+  position: relative;
+}
+
+.obras-busca svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8da4b6;
+  pointer-events: none;
+}
+
+.obras-filtros input,
+.obras-filtros select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  border: 1px solid #dce3eb;
+  background: #fff;
+  border-radius: 9px;
+  color: #1f2a37;
+  padding: 0 13px;
+  font-size: 13px;
+}
+
+.obras-busca input {
+  padding-left: 37px;
+}
+
+.obras-busca input::placeholder {
+  color: #8da4b6;
+}
+
+.obras-filtros input:focus,
+.obras-filtros select:focus {
+  outline: none;
+  border-color: #1a76d8;
+  box-shadow: 0 0 0 3px #1a76d812;
+}
+
+.obras-contagem {
+  font-size: 12px;
+  color: #64748b;
+  margin: 12px 0 0;
+}
+
+/* TABELA */
+
+.obras-tabela-container {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #dce3eb;
+  border-radius: 13px;
+}
+
+.obras-tabela {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+}
+
+.obras-tabela th {
+  background: #ffffff;
+  color: #64748b;
+  font-weight: 600;
+  padding: 17px 13px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.obras-tabela td {
+  padding: 20px 13px;
+  border-bottom: 1px solid #edf0f4;
+  color: #526578;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.obras-tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.obras-tabela tbody tr:hover {
+  background: #f8fafc;
+}
+
+.obras-tabela td:first-child {
+  min-width: 210px;
+  max-width: 270px;
+}
+
+.obras-tabela td strong {
+  display: block;
+  color: #1f2a37;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.obras-tabela td small {
+  display: block;
+  color: #718396;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+/* STATUS */
+
+.obra-status {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.obra-status.andamento {
+  background: #cfe5fb;
+  color: #175d9e;
+}
+
+.obra-status.concluida {
+  background: #c5efda;
+  color: #166534;
+}
+
+.obra-status.atrasada {
+  background: #f9cece;
+  color: #a61f1f;
+}
+
+.obra-status.planejada {
+  background: #fce5b8;
+  color: #8a5900;
+}
+
+.obras-tabela .obra-prazo-atrasado {
+  color: #b45309;
+  font-weight: 600;
+}
+
+/* ACOES */
+
+.obras-detalhes-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 13px;
+  min-width: 85px;
+  border: 1px solid #dce3eb;
+  border-radius: 9px;
+  color: #1f2a37;
+  font-weight: 600;
+  transition: background .2s, border-color .2s;
+}
+
+.obras-detalhes-btn:hover {
+  border-color: #1a76d8;
+  background: #eef5ff;
+  color: #1568c0;
+}
+
+/* PAGINACAO */
+
+.obras-paginacao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.obras-paginacao > div {
+  display: flex;
+  gap: 8px;
+}
+
+.obras-paginacao button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dce3eb;
+  border-radius: 8px;
+  background: white;
+  color: #14375e;
+}
+
+.obras-paginacao button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.obras-tabela .obras-vazio,
+.obras-mensagem {
+  padding: 40px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.obras-mensagem button {
+  display: block;
+  margin: 16px auto 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+  .obras-filtros-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .obras-filtros-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .obras-filtros {
+    padding: 15px;
+  }
+
+  .obras-tabela td {
+    padding: 15px 12px;
+  }
+}

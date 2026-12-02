@@ -1,0 +1,178 @@
+
+/* ========================================
+   CADASTRAR OBRA - REFERENCIA AV1
+======================================== */
+
+.cadastro-form {
+  width: 100%;
+  max-width: none;
+}
+
+.cadastro-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.cadastro-card {
+  background: #ffffff;
+  border: 1px solid #dde5ee;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #143a640a;
+  padding: 22px 26px 26px;
+  margin-bottom: 20px;
+}
+
+.cadastro-card h2 {
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dde5ee;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2a37;
+}
+
+.cadastro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+
+.cadastro-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.cadastro-grid .cadastro-field {
+  margin-bottom: 0;
+}
+
+.cadastro-card > .cadastro-field:last-child {
+  margin-bottom: 0;
+}
+
+.cadastro-field > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f2a37;
+}
+
+.cadastro-required {
+  color: #d93b3b;
+}
+
+.cadastro-field input,
+.cadastro-field select,
+.cadastro-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0 14px;
+  border: 1px solid #dde5ee;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1f2a37;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.cadastro-field input,
+.cadastro-field select {
+  height: 40px;
+}
+
+.cadastro-field textarea {
+  min-height: 84px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.cadastro-field input::placeholder,
+.cadastro-field textarea::placeholder {
+  color: #8495a6;
+}
+
+.cadastro-field input:focus,
+.cadastro-field select:focus,
+.cadastro-field textarea:focus {
+  outline: none;
+  border-color: #1a76d8;
+  box-shadow: 0 0 0 3px #1a76d826;
+}
+
+.cadastro-ajuda {
+  margin: 14px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cadastro-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 4px 0 25px;
+}
+
+.cadastro-actions button {
+  padding: 11px 26px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cadastro-cancelar {
+  color: #1f2a37;
+  background: white;
+  border: 1px solid #dde5ee;
+  transition: color .2s, border-color .2s;
+}
+
+.cadastro-cancelar:hover {
+  color: #1a76d8;
+  border-color: #1a76d8;
+}
+
+.cadastro-actions button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.cadastro-erro {
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.cadastro-erro button {
+  margin-left: 12px;
+}
+
+@media (max-width: 640px) {
+  .cadastro-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cadastro-card {
+    padding: 18px;
+  }
+
+  .cadastro-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cadastro-actions button {
+    width: 100%;
+  }
+}

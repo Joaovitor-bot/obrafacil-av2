@@ -1,0 +1,165 @@
+
+/* HISTORICO DE ATUALIZACOES - OBRAFACIL AV2 */
+
+.historico-card {
+  background: #ffffff;
+  border: 1px solid #dde5ee;
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px #143a640a;
+}
+
+.historico-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #dde5ee;
+  color: #1a76d8;
+}
+
+.historico-heading h2 {
+  margin: 0;
+  color: #1f2a37;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.historico-timeline {
+  margin: 24px 0 0 8px;
+}
+
+.historico-item {
+  position: relative;
+  padding: 0 0 22px 24px;
+  border-left: 2px solid #dde5ee;
+}
+
+.historico-item:last-child {
+  border-color: transparent;
+  padding-bottom: 0;
+}
+
+.historico-dot {
+  position: absolute;
+  left: -8px;
+  top: 18px;
+
+  width: 14px;
+  height: 14px;
+
+  background: #1a76d8;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #dde5ee;
+}
+
+.historico-dot.concluida {
+  background: #16a34a;
+}
+
+.historico-dot.atrasada {
+  background: #dc3535;
+}
+
+.historico-dot.planejada {
+  background: #f4a62a;
+}
+
+.historico-content {
+  background: #f5f7fb;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.historico-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.historico-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.historico-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 18px 0;
+}
+
+.historico-values small {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.historico-values strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.historico-blue {
+  color: #1a76d8;
+}
+
+.historico-green {
+  color: #137a3a;
+}
+
+.historico-observacao {
+  margin: 0;
+  font-size: 13px;
+  color: #526578;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.historico-empty {
+  padding: 25px 10px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.historico-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.historico-pagination button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .historico-card {
+    padding: 18px;
+  }
+
+  .historico-content {
+    padding: 14px;
+  }
+
+  .historico-values {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,8 +1,9 @@
 
+from collections import defaultdict
 from datetime import date
 from decimal import Decimal
 
-from sqlalchemy import select, func
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models.obra import Obra
@@ -17,17 +18,23 @@ from app.schemas.dashboard import (
     IndicadoresObras,
     IndicadoresFinanceiros,
     DistribuicaoCategoria,
+    AlertaObra,
 )
 
 
+def calcular_percentual(previsto, executado):
+
+    if previsto <= 0:
+        return None
+
+    return (
+        executado / previsto * 100
+    ).quantize(Decimal("0.01"))
+
+
 def gerar_dashboard(db: Session) -> DashboardResposta:
-    """Calcula os indicadores gerais do ObraFacil."""
 
     hoje = date.today()
-
-    # ==========================================
-    # INDICADORES DE OBRAS
-    # ==========================================
 
     consulta = (
         select(
@@ -35,6 +42,7 @@ def gerar_dashboard(db: Session) -> DashboardResposta:
             Cronograma.previsao_conclusao,
             Orcamento
         )
+        .select_from(Obra)
         .outerjoin(
             Cronograma,
             Cronograma.obra_id == Obra.id
@@ -64,6 +72,16 @@ def gerar_dashboard(db: Session) -> DashboardResposta:
     obras_com_orcamento = 0
     obras_acima_orcamento = 0
 
+    alertas = []
+
+    totais_categorias = defaultdict(
+        lambda: {
+            "quantidade": 0,
+            "previsto": Decimal("0.00"),
+            "executado": Decimal("0.00"),
+        }
+    )
+
     for obra, prazo, orcamento in registros:
 
         status_calculado = calcular_status_obra(
@@ -76,16 +94,52 @@ def gerar_dashboard(db: Session) -> DashboardResposta:
 
         soma_progresso += obra.progresso_fisico
 
+        categoria = totais_categorias[obra.categoria_id]
+
+        categoria["quantidade"] += 1
+
         if orcamento is not None:
 
             obras_com_orcamento += 1
 
-            valor_previsto_total += orcamento.valor_previsto
+            previsto = orcamento.valor_previsto
+            executado = orcamento.valor_executado
 
-            valor_executado_total += orcamento.valor_executado
+            valor_previsto_total += previsto
+            valor_executado_total += executado
 
-            if orcamento.valor_executado > orcamento.valor_previsto:
+            categoria["previsto"] += previsto
+            categoria["executado"] += executado
+
+            if executado > previsto:
                 obras_acima_orcamento += 1
+
+        # ALERTAS DE PRAZO
+
+        if prazo is not None and status_calculado != "concluida":
+
+            dias_restantes = (prazo - hoje).days
+
+            if dias_restantes <= 15:
+
+                tipo = (
+                    "atrasada"
+                    if dias_restantes < 0
+                    else "atencao"
+                )
+
+                alertas.append(
+                    AlertaObra(
+                        id=obra.id,
+                        nome=obra.nome,
+                        tipo=tipo,
+                        previsao_conclusao=prazo,
+                        dias_restantes=dias_restantes,
+                        progresso_fisico=obra.progresso_fisico
+                    )
+                )
+
+    # INDICADORES DE OBRAS
 
     progresso_medio = Decimal("0.00")
 
@@ -104,71 +158,63 @@ def gerar_dashboard(db: Session) -> DashboardResposta:
         progresso_medio=progresso_medio
     )
 
-    # ==========================================
     # INDICADORES FINANCEIROS
-    # ==========================================
-
-    saldo_restante = (
-        valor_previsto_total - valor_executado_total
-    )
-
-    percentual_executado = None
-
-    if valor_previsto_total > 0:
-
-        percentual_executado = (
-            valor_executado_total
-            / valor_previsto_total
-            * 100
-        ).quantize(Decimal("0.01"))
 
     indicadores_financeiros = IndicadoresFinanceiros(
         valor_previsto_total=valor_previsto_total,
         valor_executado_total=valor_executado_total,
-        saldo_restante=saldo_restante,
-        percentual_executado=percentual_executado,
+        saldo_restante=(
+            valor_previsto_total - valor_executado_total
+        ),
+        percentual_executado=calcular_percentual(
+            valor_previsto_total,
+            valor_executado_total
+        ),
         obras_com_orcamento=obras_com_orcamento,
-        obras_sem_orcamento=total_obras - obras_com_orcamento,
+        obras_sem_orcamento=(
+            total_obras - obras_com_orcamento
+        ),
         obras_acima_orcamento=obras_acima_orcamento
     )
 
-    # ==========================================
-    # DISTRIBUICAO POR CATEGORIA
-    # ==========================================
+    # EXECUCAO FINANCEIRA POR CATEGORIA
 
-    consulta_categorias = (
-        select(
-            Categoria.id,
-            Categoria.nome,
-            func.count(Obra.id)
+    consulta_categorias = select(
+        Categoria
+    ).order_by(Categoria.nome)
+
+    categorias = []
+
+    for categoria in db.scalars(consulta_categorias).all():
+
+        totais = totais_categorias[categoria.id]
+
+        categorias.append(
+            DistribuicaoCategoria(
+                categoria_id=categoria.id,
+                categoria=categoria.nome,
+                quantidade=totais["quantidade"],
+                valor_previsto=totais["previsto"],
+                valor_executado=totais["executado"],
+                percentual_executado=calcular_percentual(
+                    totais["previsto"],
+                    totais["executado"]
+                )
+            )
         )
-        .outerjoin(
-            Obra,
-            Obra.categoria_id == Categoria.id
+
+    # Prioriza obras com maior atraso
+
+    alertas.sort(
+        key=lambda alerta: (
+            alerta.dias_restantes,
+            alerta.id
         )
-        .group_by(
-            Categoria.id,
-            Categoria.nome
-        )
-        .order_by(Categoria.nome)
     )
-
-    categorias = [
-        DistribuicaoCategoria(
-            categoria_id=categoria_id,
-            categoria=nome,
-            quantidade=quantidade
-        )
-        for categoria_id, nome, quantidade
-        in db.execute(consulta_categorias).all()
-    ]
-
-    # ==========================================
-    # RESPOSTA COMPLETA
-    # ==========================================
 
     return DashboardResposta(
         obras=indicadores_obras,
         financeiro=indicadores_financeiros,
-        categorias=categorias
+        categorias=categorias,
+        alertas=alertas[:5]
     )
