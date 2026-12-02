@@ -1,40 +1,47 @@
 
-<h1 align="center">🏗️ ObraFácil — AV2</h1>
+<p align="center">
+  <img src="frontend/public/image.png" width="100" alt="Logo ObraFácil">
+</p>
+
+<h1 align="center">ObraFácil</h1>
 
 <p align="center">
-  <strong>Acompanhe. Gerencie. Transparência para todos.</strong><br>
-  Plataforma de monitoramento de obras públicas municipais.
+  <strong>Gestão, monitoramento e transparência de obras públicas.</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=white">
-  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white">
-  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white">
-  <img src="https://img.shields.io/badge/License-MIT-green">
+  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black">
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white">
 </p>
 
 <p align="center">
-  Projeto desenvolvido para <strong>avaliação acadêmica — AV2</strong>
+  <img src="https://img.shields.io/badge/Versão-2.0.0-blue">
+  <img src="https://img.shields.io/badge/Licença-MIT-green">
+  <img src="https://img.shields.io/badge/Projeto-Acadêmico-143a64">
+  <img src="https://img.shields.io/badge/Interface-Responsiva-1a76d8">
 </p>
 
 ---
 
-## 🎓 Informações acadêmicas
+## Informações acadêmicas
 
-| | |
+| Informação | Descrição |
 |---|---|
-| **Instituição** | Centro Universitário Maurício de Nassau (UniNassau) |
-| **Curso** | Análise e Desenvolvimento de Sistemas |
-| **Período / Semestre** | 2026.2 |
-| **Avaliação** | AV2 |
-| **Disciplina** | Ciência de dados|
-| **Professor(a)** | Breno Holanda|
+| Instituição | UniNassau |
+| Curso | Análise e Desenvolvimento de Sistemas |
+| Disciplina | |
+| Professor(a) | |
+| Semestre | 2026.2 |
+| Avaliação | AV2 |
+| Projeto | ObraFácil — MVP 2.0 |
 
-## 👥 Equipe
+## Equipe de desenvolvimento
 
-| Nome | Matrícula |
+| Nome completo | Matrícula |
 |---|---|
-| João Rodrigues | 01747616|
+|João Rodrigues | 01747616 |
 | | |
 | | |
 | | |
@@ -43,338 +50,135 @@
 
 ---
 
-## 💡 Sobre o projeto
-
-Muitas vezes o cidadão não sabe **o que está sendo
-construído no seu bairro, quanto custa e se a obra
-está no prazo**.
-
-Do outro lado, o gestor público precisa de uma forma
-simples e eficiente de acompanhar diversas obras
-ao mesmo tempo.
-
-O **ObraFácil** atende essas necessidades por meio
-de uma única plataforma:
-
-- 🔐 **Para o gestor:** cadastrar, acompanhar,
-  atualizar e gerar relatórios das obras municipais.
-
-- 🌐 **Para o cidadão:** consultar as obras de forma
-  aberta, transparente e sem precisar de login.
-
-A versão AV2 representa a evolução do projeto original,
-com uma nova arquitetura, banco de dados PostgreSQL,
-API REST, interface em React e melhorias de segurança,
-desempenho e organização do código.
-
-## 🎯 Objetivo
-
-Aumentar a **transparência** e facilitar a **gestão**
-da execução de obras públicas, reunindo em um só lugar
-o andamento físico, o orçamento, os prazos,
-os responsáveis e as empresas contratadas.
-
-## 👤 Quem usa
-
-| Perfil | O que faz |
-|---|---|
-| **Administrador** | Gerencia as obras e possui permissão de exclusão |
-| **Gestor municipal** | Cadastra obras, atualiza informações, acompanha indicadores e exporta relatórios |
-| **Cidadão** | Consulta as informações públicas sem autenticação |
+<p align="center">
+  <a href="#sobre">Sobre</a> •
+  <a href="#funcionalidades">Funcionalidades</a> •
+  <a href="#tecnologias">Tecnologias</a> •
+  <a href="#arquitetura">Arquitetura</a> •
+  <a href="#demonstração">Demonstração</a> •
+  <a href="#instalação">Instalação</a> •
+  <a href="#licença">Licença</a>
+</p>
 
 ---
 
-## ✨ Funcionalidades
+## Sobre
 
-### 🔐 Área do gestor
+O **ObraFácil** é uma plataforma web desenvolvida para 
+centralizar o gerenciamento, o monitoramento e a consulta 
+de informações sobre obras públicas municipais.
 
-- 📊 **Dashboard:** indicadores de obras, orçamento,
-  execução financeira por categoria e alertas.
+A aplicação oferece uma área administrativa para gestores 
+e um portal de consulta pública para cidadãos, permitindo 
+acompanhar investimentos, cronogramas, progresso físico 
+e registros fotográficos das obras.
 
-- 📋 **Gerenciamento de obras:** listagem, pesquisa
-  e filtros por município, categoria e situação.
+A versão 2.0 representa a evolução do projeto desenvolvido 
+na AV1, incorporando uma arquitetura moderna, API REST, 
+banco de dados relacional e containerização.
 
-- ➕ **Cadastro de obras:** registro de informações,
-  responsáveis, orçamento e cronograma.
+> Este projeto possui finalidade acadêmica e demonstrativa, 
+> não constituindo um portal oficial de administração pública.
 
-- 🔎 **Detalhes da obra:** progresso físico e financeiro,
-  localização, responsáveis, saldo e prazos.
+## Objetivos
 
-- ✏️ **Edição de obras:** atualização das informações
-  cadastradas.
+- Centralizar informações sobre obras públicas.
+- Facilitar o acompanhamento físico e financeiro.
+- Auxiliar a gestão e a tomada de decisões.
+- Promover a transparência e o acesso à informação.
+- Disponibilizar uma interface acessível em diferentes dispositivos.
 
-- 💰 **Controle financeiro:** acompanhamento
-  do orçamento previsto e do valor executado.
+## Funcionalidades
 
-- 📅 **Cronograma:** gerenciamento das datas
-  de início e previsão de conclusão.
+### Área administrativa
 
-- 🕒 **Histórico:** registro das atualizações
-  de progresso realizadas.
+- Autenticação e controle de acesso por perfil.
+- Dashboard com indicadores físicos e financeiros.
+- Cadastro, edição, consulta e gerenciamento de obras.
+- Controle de orçamento e execução financeira.
+- Gerenciamento de cronogramas e prazos.
+- Identificação automática de atrasos.
+- Histórico de atualizações das obras.
+- Envio, substituição e remoção de fotografias.
+- Exportação de relatórios em Excel.
+- Gerenciamento de categorias, municípios, secretarias,
+  responsáveis e empresas.
 
-- ⚠️ **Alertas automáticos:** identificação
-  de obras atrasadas e prazos próximos.
+### Portal de consulta pública
 
-- ⚙️ **Configurações:** gerenciamento de secretarias,
-  responsáveis, empresas, categorias e municípios.
-
-### 📑 Relatórios
-
-Exportação de arquivos Excel (.xlsx):
-
-- Relatório por situação das obras.
-- Relatório de execução financeira.
-- Relatório de análise de prazos.
-- Relatório por categoria.
-
-### 🌐 Consulta pública
-
+- Acesso sem necessidade de autenticação.
 - Pesquisa por nome ou código da obra.
-- Filtros por município, status e categoria.
+- Filtros por município, categoria e situação.
 - Exibição de obras em destaque.
-- Acompanhamento do progresso físico.
-- Consulta do orçamento e valor executado.
-- Visualização dos prazos.
-- Janela com os detalhes das obras.
-- Acesso sem necessidade de login.
+- Consulta de localização, orçamento e cronograma.
+- Visualização do progresso físico e financeiro.
+- Exibição das fotografias cadastradas pela gestão.
+- Interface responsiva para celulares, tablets e computadores.
 
-### 🛡️ Segurança
-
-- Login com e-mail ou CPF.
-- Senhas protegidas com hash Argon2.
-- Autenticação por token JWT.
-- Controle de acesso por perfil.
-- Rotas administrativas protegidas.
-- Exclusão de obras restrita ao administrador.
-- Validação de dados no backend.
-- Credenciais armazenadas em variáveis de ambiente.
-
----
-
-## 🖼️ Telas do sistema
-
-Confira as principais interfaces desenvolvidas
-para o ObraFácil AV2.
-
-<!-- Adicionar as capturas atualizadas da AV2. -->
-
-### 🔐 Login
-
-<!-- <p align="center">
-  <img src="docs/prints/login.png" alt="Tela de Login" width="900">
-</p> -->
-
-### 📊 Dashboard
-
-<!-- <p align="center">
-  <img src="docs/prints/dashboard.png" alt="Dashboard" width="900">
-</p> -->
-
-### 🏗️ Gerenciamento de obras
-
-<!-- <p align="center">
-  <img src="docs/prints/obras.png" alt="Gerenciamento de Obras" width="900">
-</p> -->
-
-### 📝 Cadastro de obra
-
-<!-- <p align="center">
-  <img src="docs/prints/cadastro.png" alt="Cadastro de Obra" width="900">
-</p> -->
-
-### 🔎 Detalhes da obra
-
-<!-- <p align="center">
-  <img src="docs/prints/detalhes.png" alt="Detalhes da Obra" width="900">
-</p> -->
-
-### 📑 Relatórios
-
-<!-- <p align="center">
-  <img src="docs/prints/relatorios.png" alt="Relatórios" width="900">
-</p> -->
-
-### ⚙️ Configurações
-
-<!-- <p align="center">
-  <img src="docs/prints/configuracoes.png" alt="Configurações" width="900">
-</p> -->
-
-### 🌐 Consulta pública
-
-<!-- <p align="center">
-  <img src="docs/prints/consulta.png" alt="Consulta Pública" width="900">
-</p> -->
-
----
-
-## 🛠️ Tecnologias
+## Tecnologias
 
 | Camada | Tecnologias |
 |---|---|
-| Interface | React, JavaScript, JSX e CSS3 |
+| Frontend | React, JavaScript, JSX e CSS3 |
+| Interface | GSAP, Recharts e Lucide React |
 | Build | Vite |
 | Navegação | React Router DOM |
-| Integração | Axios |
-| Animações | GSAP |
-| Gráficos | Recharts |
-| Ícones | Lucide React |
-| Backend | Python 3.12 e FastAPI |
-| Servidor | Uvicorn |
-| Banco de dados | PostgreSQL |
+| Comunicação | Axios e API REST |
+| Backend | Python 3.12, FastAPI e Uvicorn |
+| Banco de dados | PostgreSQL 18 |
 | ORM | SQLAlchemy |
 | Migrações | Alembic |
 | Validação | Pydantic |
-| Segurança | JWT e Argon2 |
+| Autenticação | JWT e Argon2 |
+| Fotografias | Pillow |
 | Relatórios | OpenPyXL |
-| Documentação da API | Swagger UI e ReDoc |
+| Infraestrutura | Docker, Docker Compose e Nginx |
 | Versionamento | Git e GitHub |
-| Qualidade de código | ESLint |
 
-## 🏛️ Arquitetura
+## Arquitetura
 
-O projeto utiliza uma arquitetura com separação
-entre frontend, backend e banco de dados.
+A aplicação utiliza uma arquitetura em camadas, 
+separando a interface, as regras de negócio 
+e a persistência dos dados.
 
 ```mermaid
 flowchart TD
-    A[Gestor municipal] --> C[Frontend React]
+    A[Gestor municipal] --> C
     B[Cidadão] --> C
-    C <-->|HTTP / JSON| D[API REST - FastAPI]
-    D --> E[Regras de negócio]
-    E --> F[SQLAlchemy]
-    F <--> G[(PostgreSQL)]
-    H[Alembic] --> G
-    E --> I[Relatórios Excel]
+
+    subgraph Docker Compose
+        C[Frontend - React e Nginx]
+        D[Backend - FastAPI]
+        E[SQLAlchemy]
+        F[(PostgreSQL)]
+        G[Volume persistente]
+
+        C <-->|API REST / JSON| D
+        D <--> E
+        E <--> F
+        F <--> G
+    end
 ```
 
-## 🗄️ Banco de dados
-
-O banco de dados possui 11 entidades principais:
-
-| Entidade | Responsabilidade |
-|---|---|
-| Usuario | Autenticação e perfis |
-| Obra | Registro das obras públicas |
-| Categoria | Classificação das obras |
-| Municipio | Localização municipal |
-| Secretaria | Órgãos responsáveis |
-| Responsavel | Responsáveis pelas obras |
-| Empresa | Empresas contratadas |
-| Orcamento | Controle financeiro |
-| Cronograma | Datas e prazos |
-| HistoricoProgresso | Histórico de atualizações |
-| Relatorio | Registro dos relatórios gerados |
-
----
-
-## 🚀 Como executar
-
-### Pré-requisitos
-
-- Python 3.12
-- Node.js 24
-- npm
-- PostgreSQL
-- Git
-
-### 1. Clonar o repositório
-
-```bash
-git clone https://github.com/Joaovitor-bot/obrafacil-av2.git
-cd obrafacil-av2
-```
-
-### 2. Configurar o backend
-
-No Windows, utilizando PowerShell:
-
-```powershell
-cd backend
-
-py -3.12 -m venv .venv
-
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Crie o banco de dados PostgreSQL e configure o arquivo
-`.env` do backend com as variáveis de conexão
-e autenticação utilizadas pelo projeto.
-
-### 3. Aplicar as migrações
-
-```powershell
-.\.venv\Scripts\alembic.exe upgrade head
-```
-
-### 4. Iniciar o backend
-
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
-```
-
-API disponível em:
-
-http://127.0.0.1:8000
-
-### 5. Iniciar o frontend
-
-Em outro terminal, a partir da raiz:
-
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-Acesse:
-
-http://localhost:5173
-
-Para acessar a área administrativa, é necessário
-possuir um usuário ativo previamente cadastrado
-no banco de dados.
-
-As credenciais de acesso não são disponibilizadas
-publicamente no repositório.
-
-### 🐳 Executar com Docker
-
-A configuração com Docker Compose está em preparação.
-As instruções serão adicionadas após a validação
-dos containers e da configuração inicial do banco.
-
-## 🌐 Endereços da aplicação
-
-| Página | Endereço |
-|---|---|
-| Login | `/login` |
-| Dashboard | `/dashboard` |
-| Gerenciamento | `/gestao/obras` |
-| Cadastro | `/gestao/obras/nova` |
-| Detalhes | `/gestao/obras/:id` |
-| Relatórios | `/gestao/relatorios` |
-| Configurações | `/gestao/configuracoes` |
-| Consulta pública | `/obras` |
-
----
-
-## 🗂️ Estrutura do projeto
+### Estrutura do projeto
 
 ```text
 obrafacil-av2/
 ├── backend/
-│   ├── alembic/
 │   ├── app/
 │   │   ├── core/
 │   │   ├── models/
 │   │   ├── routers/
 │   │   ├── schemas/
-│   │   ├── services/
 │   │   ├── database.py
+│   │   ├── inicializar_docker.py
 │   │   └── main.py
+│   ├── migrations/
 │   ├── alembic.ini
-│   └── requirements.txt
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   ├── .dockerignore
+│   └── .env.example
 │
 ├── frontend/
 │   ├── public/
@@ -385,91 +189,331 @@ obrafacil-av2/
 │   │   ├── styles/
 │   │   ├── App.jsx
 │   │   └── main.jsx
+│   ├── Dockerfile
+│   ├── .dockerignore
+│   ├── nginx.conf
 │   ├── package.json
 │   └── vite.config.js
 │
 ├── docs/
 │   └── prints/
+├── docker-compose.yml
+├── .env.example
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
+
+## Demonstração
+
+### 01 — Autenticação
+
+Acesso seguro à área administrativa do sistema.
+
+![Tela de login](./docs/prints/login.png)
+
+### 02 — Dashboard administrativo
+
+Painel de indicadores, investimentos e acompanhamento das obras.
+
+![Dashboard administrativo](./docs/prints/dashboard.png)
+
+### 03 — Gerenciamento de obras
+
+Consulta e gerenciamento dos registros cadastrados.
+
+![Gerenciamento de obras](./docs/prints/obras.png)
+
+### 04 — Cadastro de obra
+
+Registro de informações, orçamento e cronograma.
+
+![Cadastro de obra](./docs/prints/cadastro.png)
+
+### 05 — Detalhes e acompanhamento
+
+Monitoramento do progresso físico, financeiro e registros fotográficos.
+
+![Detalhes da obra](./docs/prints/detalhes.png)
+
+### 06 — Relatórios
+
+Consulta e exportação de relatórios gerenciais.
+
+![Relatórios](./docs/prints/relatorios.png)
+
+### 07 — Configurações
+
+Gerenciamento dos cadastros auxiliares do sistema.
+
+![Configurações](./docs/prints/configuracoes.png)
+
+### 08 — Portal de consulta pública
+
+Acompanhamento das obras pelos cidadãos, sem necessidade de autenticação.
+
+![Portal público](./docs/prints/consulta.png)
+
+### 09 — Responsividade mobile
+
+Interface adaptada para dispositivos móveis, facilitando o acesso à informação.
+
+<p align="center">
+  <img src="./docs/prints/consulta-mobile.png" width="320" alt="Portal público mobile">
+</p>
+
+---
+
+
+## Instalação
+
+### Executar com Docker
+
+O Docker Compose permite executar todos os serviços 
+da aplicação de maneira integrada, sem instalar 
+Python, Node.js ou PostgreSQL diretamente na máquina.
+
+#### Pré-requisitos
+
+- Git
+- Docker
+- Docker Compose
+
+#### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/Joaovitor-bot/obrafacil-av2.git
+cd obrafacil-av2
+```
+
+#### 2. Configurar as variáveis de ambiente
+
+Crie o arquivo `.env` na raiz do projeto, 
+utilizando o `.env.example` como referência.
+
+No Windows, utilizando PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+No Linux ou macOS:
+
+```bash
+cp .env.example .env
+```
+
+Configure as seguintes variáveis com valores 
+aleatórios e seguros em formato hexadecimal:
+
+```env
+POSTGRES_PASSWORD=SUA_SENHA_SEGURA
+SECRET_KEY=SUA_CHAVE_SECRETA
+```
+
+Não utilize os valores ilustrativos acima em uma 
+instalação real e não sobrescreva um `.env` existente.
+
+#### 3. Inicializar a aplicação
+
+```bash
+docker compose up --build -d --wait
+```
+
+Durante a inicialização, o Docker realiza:
+
+- Instalação das dependências.
+- Compilação do frontend.
+- Configuração do Nginx.
+- Inicialização do PostgreSQL.
+- Aplicação das migrações do Alembic.
+- Integração dos serviços.
+
+#### 4. Criar o administrador
+
+Em uma instalação nova, execute:
+
+```bash
+docker compose exec backend python -m app.inicializar_docker
+```
+
+Informe os dados solicitados para criar o administrador 
+e inicializar os cadastros básicos.
+
+#### 5. Acessar o sistema
+
+| Serviço | Endereço |
+|---|---|
+| Aplicação | http://localhost:8080 |
+| Login | http://localhost:8080/login |
+| Consulta pública | http://localhost:8080/obras |
+| Swagger UI | http://localhost:8080/docs |
+| ReDoc | http://localhost:8080/redoc |
+| Health Check | http://localhost:8080/api/health |
+
+### Comandos úteis
+
+| Comando | Descrição |
+|---|---|
+| `docker compose up -d` | Iniciar a aplicação |
+| `docker compose stop` | Parar os serviços |
+| `docker compose ps` | Verificar os containers |
+| `docker compose logs -f` | Acompanhar os logs |
+| `docker compose up --build -d` | Reconstruir a aplicação |
+| `docker compose down` | Remover os containers preservando os dados |
+
+> **Atenção:** o comando `docker compose down -v` remove 
+> os volumes e os dados armazenados no banco Docker.
+
 <details>
-<summary><strong>Rotas da API</strong></summary>
+<summary><strong>Executar localmente sem Docker</strong></summary>
 
-<br>
+### Pré-requisitos
 
-| Método e rota | Acesso | Função |
-|---|---|---|
-| `GET /api/health` | Público | Saúde da API |
-| `POST /api/auth/login` | Público | Autenticação |
-| `GET /api/auth/me` | Autenticado | Usuário atual |
-| `GET /api/publico/obras` | Público | Consulta das obras |
-| `GET /api/publico/obras/{id}` | Público | Detalhes públicos |
-| `GET /api/publico/categorias` | Público | Categorias |
-| `GET /api/publico/municipios` | Público | Municípios |
-| `GET /api/dashboard` | Gestor | Indicadores |
-| `GET /api/obras` | Gestor | Listagem administrativa |
-| `GET /api/obras/{id}` | Gestor | Detalhes administrativos |
-| `POST /api/obras/cadastro/completo` | Gestor | Cadastro completo |
-| `PUT /api/obras/{id}` | Gestor | Edição |
-| `PATCH /api/obras/{id}/progresso` | Gestor | Atualizar progresso |
-| `PUT /api/obras/{id}/orcamento` | Gestor | Atualizar orçamento |
-| `PUT /api/obras/{id}/cronograma` | Gestor | Atualizar cronograma |
-| `GET /api/obras/{id}/historico` | Gestor | Histórico |
-| `DELETE /api/obras/{id}` | Administrador | Exclusão |
-| `GET /api/relatorios/tipos/{tipo}/excel` | Gestor | Exportação Excel |
-| `GET /api/configuracoes/{tipo}` | Gestor | Listar cadastros |
-| `POST /api/configuracoes/{tipo}` | Gestor | Criar cadastro |
-| `PUT /api/configuracoes/{tipo}/{id}` | Gestor | Editar cadastro |
+- Python 3.12
+- Node.js 24
+- npm
+- PostgreSQL
 
-O administrador também possui acesso às funcionalidades
-disponíveis ao gestor.
+### Backend
+
+A partir da raiz do projeto, no PowerShell:
+
+```powershell
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Crie o banco de dados PostgreSQL e configure 
+o arquivo `backend/.env` com base no `.env.example`.
+
+Execute as migrações:
+
+```powershell
+.\.venv\Scripts\alembic.exe upgrade head
+```
+
+Em uma instalação nova, inicialize o administrador:
+
+```powershell
+.\.venv\Scripts\python.exe -m app.inicializar_docker
+```
+
+Inicie o servidor:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+Backend disponível em http://localhost:8000.
+
+### Frontend
+
+Em outro terminal, a partir da raiz do projeto:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Frontend disponível em http://localhost:5173.
 
 </details>
 
-## 📚 Documentação da API
+## API REST
 
-- Swagger UI: http://127.0.0.1:8000/docs
-- ReDoc: http://127.0.0.1:8000/redoc
+A API disponibiliza operações para autenticação, 
+gerenciamento, monitoramento e consulta pública.
 
----
+| Recurso | Endpoint |
+|---|---|
+| Autenticação | `/api/auth/login` |
+| Usuário autenticado | `/api/auth/me` |
+| Dashboard | `/api/dashboard` |
+| Obras | `/api/obras` |
+| Histórico | `/api/obras/{id}/historico` |
+| Gerenciamento de fotografias | `/api/obras/{id}/foto` |
+| Consulta pública | `/api/publico/obras` |
+| Detalhes públicos | `/api/publico/obras/{id}` |
+| Fotografia pública | `/api/publico/obras/{id}/foto` |
+| Relatórios | `/api/relatorios/obras/excel` |
+| Configurações | `/api/configuracoes/{tipo}` |
+| Disponibilidade da API | `/api/health` |
 
-## ⚡ Desempenho
+A documentação interativa pode ser acessada 
+por meio do Swagger UI em `/docs`.
 
-O frontend utiliza lazy loading e code splitting
-para carregar as páginas sob demanda.
+## Banco de dados
 
-| Indicador | Antes | Depois |
-|---|---:|---:|
-| JavaScript principal | 821,52 kB | 262,58 kB |
-| Tempo de build observado | 3,56 s | 1,58 s |
+O PostgreSQL é responsável pela persistência das informações 
+da aplicação, utilizando um modelo relacional.
 
-Redução aproximada de 68% no tamanho
-do arquivo JavaScript principal.
+As principais entidades são:
 
----
+- Usuários.
+- Obras.
+- Categorias.
+- Municípios.
+- Secretarias.
+- Responsáveis.
+- Empresas.
+- Orçamentos.
+- Cronogramas.
+- Histórico de progresso.
+- Relatórios.
+- Fotografias das obras.
 
-## 🧪 Testes e validação
+O gerenciamento da evolução do banco de dados 
+é realizado por meio do Alembic.
+
+No ambiente Docker, os registros são mantidos 
+em um volume persistente.
+
+## Segurança
+
+- Autenticação por tokens JWT.
+- Proteção de senhas com hash Argon2.
+- Controle de acesso por perfil de usuário.
+- Validação dos dados no backend.
+- Separação entre rotas públicas e administrativas.
+- Restrição de exclusão de obras ao administrador.
+- Validação de formato e tamanho das fotografias.
+- Variáveis sensíveis mantidas fora do repositório.
+
+## Testes e qualidade
+
+Durante o desenvolvimento, foram realizadas verificações 
+de funcionamento da API, compilação do frontend, 
+migrações e integração dos serviços.
 
 | Verificação | Resultado |
 |---|---|
-| Testes de acesso à API | 25 |
-| Testes aprovados | 25 |
-| Testes com falha | 0 |
-| Dependências Python | Aprovado |
-| Migrações do banco | Atualizadas |
-| Build do frontend | Aprovado |
+| Testes de acesso à API | 25/25 aprovados na versão anterior às fotografias |
+| Dependências Python | Verificadas |
+| Compilação do frontend | Aprovada |
+| Migrações do banco | Implementadas |
+| Integração Docker | Validada |
+| Migração dos dados para Docker | Validada |
 
-Os testes verificaram a disponibilidade da API,
-a consulta pública, o bloqueio de rotas protegidas,
-a rejeição de tokens inválidos e o acesso autenticado.
+### Otimização
 
-Esses resultados não substituem uma auditoria
-completa de segurança.
+O frontend utiliza carregamento sob demanda 
+(lazy loading) e divisão de código (code splitting).
 
-## 📈 Evolução do projeto
+| Indicador | Antes | Após as melhorias |
+|---|---:|---:|
+| JavaScript principal | 821,52 kB | 262,74 kB |
+| JavaScript do portal público | — | 13,22 kB |
+| CSS do portal público | — | 12,11 kB |
+
+A otimização resultou em uma redução de aproximadamente 
+68% no tamanho do arquivo JavaScript principal, 
+considerando as medições realizadas durante o desenvolvimento.
+
+## Evolução do projeto
 
 | Tecnologia | AV1 | AV2 |
 |---|---|---|
@@ -478,28 +522,53 @@ completa de segurança.
 | Banco de dados | SQLite | PostgreSQL |
 | ORM | — | SQLAlchemy |
 | Migrações | — | Alembic |
-| Segurança | JWT e bcrypt | JWT e Argon2 |
+| Autenticação | JWT e bcrypt | JWT e Argon2 |
 | Relatórios | SheetJS | OpenPyXL |
-| Animações | CSS e JavaScript | GSAP e CSS |
+| Containerização | — | Docker Compose |
 
-Repositório original:
+Repositório original: 
+[ObraFácil — AV1](https://github.com/WiviamEshley/obrafacil).
 
-[ObraFácil — AV1](https://github.com/WiviamEshley/obrafacil)
+## Informações acadêmicas
 
----
+| Informação | Descrição |
+|---|---|
+| Instituição | UniNassau |
+| Curso | Análise e Desenvolvimento de Sistemas |
+| Semestre | 2026.2 |
+| Avaliação | AV2 |
+| Disciplina | |
+| Professor(a) | |
+| Projeto | ObraFácil — MVP 2.0 |
 
-## 📄 Licença
+## Equipe
 
-Este projeto está licenciado sob a licença MIT.
+| Integrante | Nome completo | Matrícula |
+|---|---|---|
+| 01 | | |
+| 02 | | |
+| 03 | | |
+| 04 | | |
+| 05 | | |
+| 06 | | |
+
+## Licença
+
+Este projeto é distribuído sob a licença MIT.
 
 Consulte o arquivo [LICENSE](LICENSE) para mais informações.
 
 ---
 
 <p align="center">
-  Projeto acadêmico desenvolvido para fins educacionais.
+  <img src="frontend/public/image.png" width="48" alt="ObraFácil">
 </p>
 
 <p align="center">
-  <strong>ObraFácil — Tecnologia a serviço da transparência pública.</strong>
+  <strong>ObraFácil</strong><br>
+  Tecnologia a serviço da transparência pública.
+</p>
+
+<p align="center">
+  UniNassau • Análise e Desenvolvimento de Sistemas • 2026.2
 </p>
