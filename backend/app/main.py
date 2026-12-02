@@ -1,3 +1,4 @@
+from app.routers.relatorios import router as relatorios_router
 
 from fastapi import FastAPI
 
@@ -20,6 +21,7 @@ app.include_router(auth_router)
 app.include_router(obras_router)
 
 app.include_router(dashboard_router)
+app.include_router(relatorios_router)
 
 
 @app.get("/api/health", tags=["Sistema"])
