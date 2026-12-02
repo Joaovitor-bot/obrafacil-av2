@@ -3,6 +3,7 @@ from fastapi import FastAPI
 
 from app.routers.auth import router as auth_router
 from app.routers.obras import router as obras_router
+from app.routers.dashboard import router as dashboard_router
 
 
 app = FastAPI(
@@ -17,6 +18,8 @@ app.include_router(auth_router)
 
 # Rotas de obras
 app.include_router(obras_router)
+
+app.include_router(dashboard_router)
 
 
 @app.get("/api/health", tags=["Sistema"])
