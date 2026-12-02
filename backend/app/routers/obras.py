@@ -1,3 +1,5 @@
+from datetime import date
+
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
@@ -28,6 +30,10 @@ from app.schemas.orcamento import (
     OrcamentoAtualizar,
     OrcamentoResposta,
 )
+
+
+from app.schemas.obra import ObraConsultaResposta
+from app.services.cronograma import calcular_status_obra
 
 
 router = APIRouter(
@@ -110,7 +116,7 @@ def cadastrar_obra(
 
 @router.get(
     "",
-    response_model=list[ObraResposta],
+    response_model=list[ObraConsultaResposta],
     status_code=status.HTTP_200_OK
 )
 def listar_obras(
@@ -119,18 +125,31 @@ def listar_obras(
     db: Session = Depends(get_db),
     usuario: Usuario = Depends(exigir_gestor)
 ):
-    """Lista as obras cadastradas no PostgreSQL."""
+    '''Lista as obras com status automatico.'''
 
     consulta = (
-        select(Obra)
+        select(Obra, Cronograma.previsao_conclusao)
+        .outerjoin(
+            Cronograma,
+            Cronograma.obra_id == Obra.id
+        )
         .order_by(Obra.id)
         .offset(offset)
         .limit(limite)
     )
 
-    obras = db.scalars(consulta).all()
+    registros = db.execute(consulta).all()
 
-    return obras
+    return [
+        ObraConsultaResposta(
+            **ObraResposta.model_validate(obra).model_dump(),
+            status_calculado=calcular_status_obra(
+                obra.status,
+                prazo
+            )
+        )
+        for obra, prazo in registros
+    ]
 
 
 # ==========================================
@@ -139,7 +158,7 @@ def listar_obras(
 
 @router.get(
     "/{obra_id}",
-    response_model=ObraResposta,
+    response_model=ObraConsultaResposta,
     status_code=status.HTTP_200_OK
 )
 def consultar_obra(
@@ -147,17 +166,28 @@ def consultar_obra(
     db: Session = Depends(get_db),
     usuario: Usuario = Depends(exigir_gestor)
 ):
-    """Consulta uma obra específica pelo ID."""
+    '''Consulta uma obra com status automatico.'''
 
     obra = db.get(Obra, obra_id)
 
     if obra is None:
         raise HTTPException(
             status_code=404,
-            detail="Obra não encontrada"
+            detail="Obra nao encontrada"
         )
 
-    return obra
+    prazo = db.scalar(
+        select(Cronograma.previsao_conclusao)
+        .where(Cronograma.obra_id == obra_id)
+    )
+
+    return ObraConsultaResposta(
+        **ObraResposta.model_validate(obra).model_dump(),
+        status_calculado=calcular_status_obra(
+            obra.status,
+            prazo
+        )
+    )
 
 
 # ==========================================
@@ -374,6 +404,37 @@ def atualizar_progresso(
         )
 
     # Atualiza os dados da obra
+    # CONCLUSAO AUTOMATICA
+    cronograma = db.scalar(
+        select(Cronograma).where(
+            Cronograma.obra_id == obra_id
+        )
+    )
+
+    if (
+        dados.status == "concluida"
+        and obra.status != "concluida"
+    ):
+        if cronograma is None:
+            raise HTTPException(
+                status_code=409,
+                detail="Cadastre o cronograma antes de concluir a obra"
+            )
+
+        hoje = date.today()
+
+        if hoje < cronograma.data_inicio:
+            raise HTTPException(
+                status_code=422,
+                detail="A conclusao nao pode ser anterior ao inicio da obra"
+            )
+
+        cronograma.data_conclusao_real = hoje
+
+    elif dados.status != "concluida":
+        if cronograma is not None:
+            cronograma.data_conclusao_real = None
+
     obra.status = dados.status
     obra.progresso_fisico = dados.progresso_fisico
 
@@ -498,3 +559,133 @@ def excluir_obra(
 
     return None
 
+
+
+# ==========================================
+# PUT - DEFINIR CRONOGRAMA DA OBRA
+# ==========================================
+
+from app.models.cronograma import Cronograma
+
+from app.schemas.cronograma import (
+    CronogramaAtualizar,
+    CronogramaResposta,
+)
+
+
+@router.put(
+    "/{obra_id}/cronograma",
+    response_model=CronogramaResposta,
+    status_code=status.HTTP_200_OK
+)
+def definir_cronograma(
+    obra_id: int,
+    dados: CronogramaAtualizar,
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(exigir_gestor)
+):
+    """Cadastra ou atualiza o cronograma de uma obra."""
+
+    # Busca e bloqueia a obra durante a atualizacao
+    obra = db.scalar(
+        select(Obra)
+        .where(Obra.id == obra_id)
+        .with_for_update()
+    )
+
+    if obra is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Obra nao encontrada"
+        )
+
+    # Busca o cronograma existente
+    cronograma = db.scalar(
+        select(Cronograma).where(
+            Cronograma.obra_id == obra_id
+        )
+    )
+
+    if cronograma is None:
+
+        cronograma = Cronograma(
+            obra_id=obra_id,
+            data_inicio=dados.data_inicio,
+            previsao_conclusao=dados.previsao_conclusao
+        )
+
+        db.add(cronograma)
+
+    else:
+
+        # Protege a data de conclusao real
+        if (
+            cronograma.data_conclusao_real is not None
+            and dados.data_inicio > cronograma.data_conclusao_real
+        ):
+            raise HTTPException(
+                status_code=422,
+                detail="A data de inicio nao pode ser posterior a conclusao real"
+            )
+
+        cronograma.data_inicio = dados.data_inicio
+
+        cronograma.previsao_conclusao = (
+            dados.previsao_conclusao
+        )
+
+    try:
+        db.commit()
+
+    except IntegrityError:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=409,
+            detail="Nao foi possivel salvar o cronograma"
+        ) from None
+
+    db.refresh(cronograma)
+
+    return cronograma
+
+
+
+
+# ==========================================
+# GET - CONSULTAR CRONOGRAMA DA OBRA
+# ==========================================
+
+@router.get(
+    "/{obra_id}/cronograma",
+    response_model=CronogramaResposta,
+    status_code=status.HTTP_200_OK
+)
+def consultar_cronograma(
+    obra_id: int,
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(exigir_gestor)
+):
+    '''Consulta o cronograma de uma obra.'''
+
+    obra = db.get(Obra, obra_id)
+
+    if obra is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Obra nao encontrada"
+        )
+
+    cronograma = db.scalar(
+        select(Cronograma).where(
+            Cronograma.obra_id == obra_id
+        )
+    )
+
+    if cronograma is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Cronograma nao cadastrado"
+        )
+
+    return cronograma

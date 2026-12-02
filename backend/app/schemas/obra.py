@@ -105,3 +105,15 @@ class ObraResposta(ObraBase):
     atualizado_em: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+
+class ObraConsultaResposta(ObraResposta):
+    '''Resposta de consulta com status automatico.'''
+
+    status_calculado: Literal[
+        "planejada",
+        "andamento",
+        "atrasada",
+        "concluida"
+    ]
