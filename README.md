@@ -29,12 +29,10 @@
 
 | Informação | Descrição |
 |---|---|
-| Instituição | UniNassau |
+| Instituição | UNINASSAU |
 | Curso | Análise e Desenvolvimento de Sistemas |
-| Disciplina | |
-| Professor(a) | |
-| Semestre | 2026.2 |
-| Avaliação | AV2 |
+| Disciplina | Ciência de dados|
+| Professor | Breno Holanda |
 | Projeto | ObraFácil — MVP 2.0 |
 
 ## Equipe de desenvolvimento
@@ -528,29 +526,6 @@ considerando as medições realizadas durante o desenvolvimento.
 
 Repositório original: 
 [ObraFácil — AV1](https://github.com/WiviamEshley/obrafacil).
-
-## Informações acadêmicas
-
-| Informação | Descrição |
-|---|---|
-| Instituição | UniNassau |
-| Curso | Análise e Desenvolvimento de Sistemas |
-| Semestre | 2026.2 |
-| Avaliação | AV2 |
-| Disciplina | |
-| Professor(a) | |
-| Projeto | ObraFácil — MVP 2.0 |
-
-## Equipe
-
-| Integrante | Nome completo | Matrícula |
-|---|---|---|
-| 01 | | |
-| 02 | | |
-| 03 | | |
-| 04 | | |
-| 05 | | |
-| 06 | | |
 
 ## Licença
 
