@@ -43,7 +43,7 @@
 | Anna Luiza Gomes Sobral| 01747584|
 | Wiviam Eshley Anacleto da Silva | 01751563 |
 | Alex Johny Santos da Silva | 01124089 | Maria Clara Matos Duarte | 01747494
-| | |
+| Kledson Tenório dos Santos | 01750385 |
 | | |
 
 ---
