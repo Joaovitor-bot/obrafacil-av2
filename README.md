@@ -44,7 +44,7 @@
 |João Rodrigues | 01747616 |
 | Anna Luiza Gomes Sobral| 01747584|
 | Wiviam Eshley Anacleto da Silva | 01751563 |
-| | |
+| Alex Johny Santos da Silva | 01124089 |
 | | |
 | | |
 
