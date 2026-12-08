@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="frontend/public/favicon.svg" width="100" alt="Logo ObraFácil">
+  <img src="frontend/public/image.png" width="100" alt="Logo ObraFácil">
 </p>
 
 <h1 align="center">ObraFácil</h1>
