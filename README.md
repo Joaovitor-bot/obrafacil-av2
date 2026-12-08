@@ -536,7 +536,7 @@ Consulte o arquivo [LICENSE](LICENSE) para mais informações.
 ---
 
 <p align="center">
-  <img src="frontend/public/favicon.svg" width="48" alt="ObraFácil">
+  <img src="frontend/public/image.png" width="48" alt="ObraFácil">
 </p>
 
 <p align="center">
